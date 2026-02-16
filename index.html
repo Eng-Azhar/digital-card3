@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بطاقتي الرقمية</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.card {
+    background: #fff;
+    width: 350px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+}
+.card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+.card h2 {
+    margin: 10px 0 5px 0;
+}
+.card p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+.qr {
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <img src="profile.jpg" alt="صورة الموظف">
+    <h2>أزهار النصار</h2>
+    <p>الوظيفة: مطور برمجيات</p>
+    <p>البريد الإلكتروني: azhar@example.com</p>
+    <p>الهاتف: 123456789</p>
+    
+    <div class="qr">
+        <canvas id="qrcode"></canvas>
+        <p style="font-size:12px; color:#888;">امسح QR Code لعرض البطاقة</p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const url = window.location.href; // رابط البطاقة على الإنترنت بعد رفعها
+const canvas = document.getElementById('qrcode');
+QRCode.toCanvas(canvas, url, { width: 200 }, function (error) {
+  if (error) console.error(error);
+  else console.log('QR Code جاهز!')
+});
+</script>
+
+</body>
+</html>
